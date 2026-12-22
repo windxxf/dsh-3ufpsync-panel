@@ -1,6 +1,6 @@
 {
   "name": "dsh-3ufpsync-panel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DeepSeek Harness sidebar panel for syncing FairPlay credentials via 3uTools AirFair and installing re-personalized IPAs on iOS devices. Ported from khanhduytran0/3uFPSync.",
   "type": "module",
   "license": "MIT",
@@ -52,11 +52,15 @@
     "prepublishOnly": "npm run check"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-sidebar"]
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
     }
   }
 }
