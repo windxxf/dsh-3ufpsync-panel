@@ -1,53 +1,55 @@
 # dsh-3ufpsync-panel
 
-A [DeepSeek Harness](https://github.com/deepseek-ai) sidebar panel plugin for syncing FairPlay credentials via the 3uTools AirFair service and installing re-personalized IPAs on iOS devices.
+简体中文 | [English](README.en.md)
 
-Ported from [khanhduytran0/3uFPSync](https://github.com/khanhduytran0/3uFPSync).
+一个 [DeepSeek Harness](https://github.com/deepseek-ai) 侧边栏面板插件，通过 3uTools 的 AirFair 服务同步 FairPlay 授权凭证，并在 iOS 设备上安装重新签名（re-personalized）的 IPA。
 
-## Features
+移植自 [khanhduytran0/3uFPSync](https://github.com/khanhduytran0/3uFPSync)。
 
-- List USB-connected iOS devices (via `pymobiledevice3`)
-- Pick an IPA from the plugin's `apps/` directory
-- Run the FairPlay sync workflow (ATC + AFC + 3uTools server) and install the re-personalized IPA
-- Real-time logs in the sidebar panel
+## 功能
 
-## Install (from npm)
+- 列出通过 USB 连接的 iOS 设备（基于 `pymobiledevice3`）
+- 从插件的 `apps/` 目录选择 IPA 文件
+- 执行 FairPlay 同步流程（ATC + AFC + 3uTools 服务器）并安装重新签名后的 IPA
+- 在侧边栏面板中实时显示日志
+
+## 安装（通过 npm）
 
 ```bash
 npm install -g dsh-3ufpsync-panel
 ```
 
-Then open DeepSeek Harness — the **3uFPSync 安装** tab appears in the right sidebar. Click **完成设置** on first run to create the Python venv and install dependencies.
+然后打开 DeepSeek Harness —— 右侧边栏会出现「**3uFPSync 安装**」标签页。首次使用时点击「**完成设置**」创建 Python 虚拟环境并安装依赖。
 
-## Install (manual)
+## 安装（手动）
 
-Copy this folder to `~/.dsh/plugins/dsh-3ufpsync-panel/` and restart DeepSeek Harness.
+把本文件夹复制到 `~/.dsh/plugins/dsh-3ufpsync-panel/`，然后重启 DeepSeek Harness。
 
-## Prerequisites
+## 前置要求
 
-- Python 3.10+ in PATH
-- `pymobiledevice3==11.77.0` and `requests==2.34.2` (installed by **完成设置**)
-- iOS device connected via USB and trusting the computer
-- Put your `.ipa` files in the `apps/` directory
+- PATH 中有 Python 3.10+
+- `pymobiledevice3==11.77.0` 和 `requests==2.34.2`（由「完成设置」自动安装）
+- 通过 USB 连接并信任本机的 iOS 设备
+- 把你的 `.ipa` 文件放到 `apps/` 目录
 
-## Usage
+## 使用方法
 
-1. Connect your iOS device via USB and trust the computer.
-2. Open the **3uFPSync 安装** tab in the right sidebar.
-3. Select your device, then choose an IPA.
-4. Click **同步并安装 IPA** and watch the logs.
+1. 通过 USB 连接 iOS 设备并信任本机。
+2. 打开右侧边栏的「**3uFPSync 安装**」标签页。
+3. 选择设备，然后选择 IPA 文件。
+4. 点击「**同步并安装 IPA**」并查看日志。
 
-> Note: the 3uTools authorization server (`a2-s.3u.com`) has been returning HTTP 504 at times. If sync fails with a gateway timeout, wait and retry — see [upstream issue #1](https://github.com/khanhduytran0/3uFPSync/issues/1).
+> 注意：3uTools 授权服务器（`a2-s.3u.com`）有时会返回 HTTP 504。如果同步因网关超时失败，请稍后重试 —— 参见 [upstream issue #1](https://github.com/khanhduytran0/3uFPSync/issues/1)。
 
-## Automatic npm publishing
+## 自动发布到 npm
 
-This repo publishes to npm automatically when `package.json` changes on `main`/`master` and the version is new:
+当 `main`/`master` 分支上的 `package.json` 发生变化且版本号为新版本时，本仓库会自动发布到 npm：
 
-1. Bump `version` in `package.json` and push.
-2. The [Publish to npm](.github/workflows/publish.yml) workflow checks the version against the registry, runs syntax checks, publishes with `npm publish --access public`, and creates a `vX.Y.Z` git tag.
+1. 升级 `package.json` 中的 `version` 并 push。
+2. [Publish to npm](.github/workflows/publish.yml) workflow 会与 registry 核对版本、运行语法检查、用 `npm publish --access public` 发布，并创建 `vX.Y.Z` git tag。
 
-Setup: add a repository secret `NPM_TOKEN` (npm automation token) under **Settings → Secrets and variables → Actions**.
+配置：在 **Settings → Secrets and variables → Actions** 下添加仓库 secret `NPM_TOKEN`（npm automation token）。
 
-## License
+## 许可
 
-MIT — based on 3uFPSync by khanhduytran0.
+MIT —— 基于 khanhduytran0 的 3uFPSync。
