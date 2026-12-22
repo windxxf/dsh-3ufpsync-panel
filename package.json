@@ -1,0 +1,62 @@
+{
+  "name": "dsh-3ufpsync-panel",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness sidebar panel for syncing FairPlay credentials via 3uTools AirFair and installing re-personalized IPAs on iOS devices. Ported from khanhduytran0/3uFPSync.",
+  "type": "module",
+  "license": "MIT",
+  "author": "windxxf",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "3ufpsync",
+    "fairplay",
+    "ipa",
+    "ios"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/windxxf/dsh-3ufpsync-panel.git"
+  },
+  "homepage": "https://github.com/windxxf/dsh-3ufpsync-panel#readme",
+  "bugs": {
+    "url": "https://github.com/windxxf/dsh-3ufpsync-panel/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locales/*.json": "./locales/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locales/*.json",
+    "docs",
+    "icon.svg",
+    "run_sync.py",
+    "setup.py",
+    "requirements.txt",
+    "install.sh",
+    "install.bat",
+    "DETAIL.md",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "prepublishOnly": "npm run check"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-sidebar"]
+    }
+  }
+}
