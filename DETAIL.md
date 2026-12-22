@@ -1,4 +1,4 @@
-# FairPlay 同步安装 Panel Plugin
+# 3uFPSync 安装 Panel Plugin
 
 A DeepSeek Harness sidebar panel plugin for syncing FairPlay credentials via 3uTools AirFair service and installing re-personalized IPAs on iOS devices.
 
@@ -21,7 +21,7 @@ Based on: https://github.com/khanhduytran0/3uFPSync
 
 2. Restart DeepSeek Harness or reload the plugin via the plugin manager.
 
-3. The "FairPlay 同步安装" tab will appear in the right sidebar.
+3. The "3uFPSync 安装" tab will appear in the right sidebar.
 
 ## Usage
 

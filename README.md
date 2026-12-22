@@ -17,7 +17,7 @@ Ported from [khanhduytran0/3uFPSync](https://github.com/khanhduytran0/3uFPSync).
 npm install -g dsh-3ufpsync-panel
 ```
 
-Then open DeepSeek Harness — the **FairPlay 同步安装** tab appears in the right sidebar. Click **完成设置** on first run to create the Python venv and install dependencies.
+Then open DeepSeek Harness — the **3uFPSync 安装** tab appears in the right sidebar. Click **完成设置** on first run to create the Python venv and install dependencies.
 
 ## Install (manual)
 
@@ -33,7 +33,7 @@ Copy this folder to `~/.dsh/plugins/dsh-3ufpsync-panel/` and restart DeepSeek Ha
 ## Usage
 
 1. Connect your iOS device via USB and trust the computer.
-2. Open the **FairPlay 同步安装** tab in the right sidebar.
+2. Open the **3uFPSync 安装** tab in the right sidebar.
 3. Select your device, then choose an IPA.
 4. Click **同步并安装 IPA** and watch the logs.
 

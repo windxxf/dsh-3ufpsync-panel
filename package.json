@@ -1,6 +1,6 @@
 {
   "name": "dsh-3ufpsync-panel",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "DeepSeek Harness sidebar panel for syncing FairPlay credentials via 3uTools AirFair and installing re-personalized IPAs on iOS devices. Ported from khanhduytran0/3uFPSync.",
   "type": "module",
   "license": "MIT",

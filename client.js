@@ -35,7 +35,7 @@ window.__ModuleLoader__.load({
       const active = !!(props && props.active);
       return h('button', {
         onClick: props && props.onClick,
-        title: 'FairPlay 同步安装',
+        title: '3uFPSync 安装',
         style: {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           width: '100%', height: '100%', padding: '0px', border: 'none',
@@ -223,7 +223,7 @@ window.__ModuleLoader__.load({
       const statusText = { idle: '待机', running: '正在运行', success: '完成', error: '错误' }[status] || status;
 
       return h('div', { style: { padding: '12px', maxHeight: 'calc(100vh - 160px)', overflow: 'auto' } }, [
-        h('h3', { style: { margin: '0 0 12px 0', fontSize: '16px' } }, 'FairPlay 同步安装'),
+        h('h3', { style: { margin: '0 0 12px 0', fontSize: '16px' } }, '3uFPSync 安装'),
 
         h('div', { style: { ...cardStyle, marginBottom: '10px' } }, [
           h('div', { style: { fontSize: '13px', marginBottom: '6px' } }, '状态: ' + statusText),
@@ -313,7 +313,7 @@ window.__ModuleLoader__.load({
             name: 'sidebar.panellist',
             id: PANEL_ID,
             order: 110,
-            label: 'FairPlay 同步安装',
+            label: '3uFPSync 安装',
           }, FairPlaySyncPanelIcon);
         });
 
