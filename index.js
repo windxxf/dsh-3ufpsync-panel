@@ -55,35 +55,31 @@ async function readJsonBody(request) {
   try { return JSON.parse(new TextDecoder().decode(bytes)); } catch { return {}; }
 }
 
-// Detect platform and find Python executable.
+// Keep the Python environment outside the plugin tree to limit file watching.
 function getPythonCommand() {
-  const platform = os.platform();
-  const venvPath = path.join(__dirname, 'venv');
-  let venvPython;
-  if (platform === 'win32') {
-    venvPython = path.join(venvPath, 'Scripts', 'python.exe');
-  } else {
-    venvPython = path.join(venvPath, 'bin', 'python');
-  }
-  if (existsSync(venvPython)) return venvPython;
-  if (platform === 'win32') return 'py';
-  return 'python3';
+  const windows = os.platform() === 'win32';
+  const root = path.join(os.homedir(), '.dsh', 'python-envs', '3ufpsync');
+  const executable = windows
+    ? path.join(root, 'Scripts', 'python.exe')
+    : path.join(root, 'bin', 'python3');
+  return existsSync(executable) ? executable : (windows ? 'py' : 'python3');
 }
 
 let PYTHON_CMD = getPythonCommand();
 
-// Refresh the Python executable when setup creates/updates the venv after startup.
 function refreshPythonCommand() {
   PYTHON_CMD = getPythonCommand();
   return PYTHON_CMD;
 }
 
-// ------------------------------ actions ------------------------------
+function spawnPython(args, options = {}) {
+  return spawn(PYTHON_CMD, args, { ...options, env: { ...process.env, ...options.env } });
+}
 
 async function listDevices() {
   try {
     return await new Promise((resolve) => {
-      const proc = spawn(PYTHON_CMD, ['-m', 'pymobiledevice3', 'usbmux', 'list']);
+      const proc = spawnPython(['-m', 'pymobiledevice3', 'usbmux', 'list']);
       let stdout = '';
       let stderr = '';
       proc.stdout.on('data', (data) => stdout += data.toString());
@@ -137,7 +133,7 @@ async function listDevices() {
 async function getDeviceInfo(udid) {
   try {
     return await new Promise((resolve) => {
-      const proc = spawn(PYTHON_CMD, ['-m', 'pymobiledevice3', 'lockdown', 'get-value', '--udid', udid]);
+      const proc = spawnPython(['-m', 'pymobiledevice3', 'lockdown', 'get-value', '--udid', udid]);
       let stdout = '';
       let stderr = '';
       proc.stdout.on('data', (data) => stdout += data.toString());
@@ -205,7 +201,7 @@ async function uploadIpa(name, data) {
 async function checkAppInstalled(udid, bundleId) {
   try {
     return await new Promise((resolve) => {
-      const proc = spawn(PYTHON_CMD, ['-m', 'pymobiledevice3', 'apps', 'list', '--udid', udid, '--bundle-id', bundleId]);
+      const proc = spawnPython(['-m', 'pymobiledevice3', 'apps', 'list', '--udid', udid, '--bundle-id', bundleId]);
       let stdout = '';
       let stderr = '';
       proc.stdout.on('data', (data) => stdout += data.toString());
@@ -223,7 +219,7 @@ async function checkAppInstalled(udid, bundleId) {
 async function getSetupStatus() {
   try {
     const run = (args) => new Promise((resolve) => {
-      const proc = spawn(PYTHON_CMD, args);
+      const proc = spawnPython(args);
       let stdout = '', stderr = '';
       proc.stdout.on('data', d => stdout += d.toString());
       proc.stderr.on('data', d => stderr += d.toString());
@@ -303,9 +299,8 @@ async function runSyncAndInstall(udid, ipaPath) {
   if (!existsSync(scriptPath)) return { success: false, error: 'run_sync.py not found. Run setup first.' };
   syncState = { running: true, output: '', error: '', done: false };
   return await new Promise((resolve) => {
-    const proc = spawn(PYTHON_CMD, [scriptPath, udid, ipaPath], {
+    const proc = spawnPython([scriptPath, udid, ipaPath], {
       cwd: __dirname,
-      env: { ...process.env, PYTHONPATH: __dirname },
     });
     let stdout = '', stderr = '';
     proc.stdout.on('data', (data) => {
